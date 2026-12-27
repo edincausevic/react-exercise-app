@@ -3,7 +3,7 @@ import UdemyLogo from "../assets/udemy_logo.png"
 
 const MainNav = ({displayExercise, data, resetSection}) => {
   const [activeLinkId, setActiveLinkId] = useState()
-  let videoId = 7
+  let videoId = 0
 
   
   return (

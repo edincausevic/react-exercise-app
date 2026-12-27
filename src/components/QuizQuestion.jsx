@@ -28,7 +28,7 @@ const QuizQuestion = ({question, index, choseOption}) => {
                 onClick={() => choseOption(option.id, question.id)} 
                 key={option.id}
                 className={`option-item ${option.correct && option.selected ? 'correct-guess' : ''} ${!option.correct && option.selected ? 'wrong-guess' : ''}`} >
-                  <span className="option-prefix">{option.option.toUpperCase()}</span> {option.text}
+                  <span className="option-prefix">{option.option?.toUpperCase()}</span> {option.text}
                 </label>
             ))}
           </div>
