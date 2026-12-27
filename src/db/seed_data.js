@@ -1,6 +1,6 @@
 export const seedData = {
   id: '144_TS',
-  version: '0.2',
+  version: '0.14',
   allExercises: [
     {
       "id": "fx8brk4iqkqx8hbp5l8b",
@@ -32,12 +32,12 @@ export const seedData = {
           "title": "Scheduled State Updates",
           "question": "Why does logging count right after calling setCount(count + 1) still show the old value?",
           "options": [
-            { "id": "o2a1w3k6n9p1v4m7x5y1", "option": "a", "text": "State updates are scheduled and applied on the next render, while the current render keeps its snapshot", "correct": true, "selected": false },
-            { "id": "o2b2w3k6n9p1v4m7x5y2", "option": "b", "text": "React delays state updates until the browser idle callback runs", "correct": false, "selected": false },
-            { "id": "o2c3w3k6n9p1v4m7x5y3", "option": "c", "text": "setCount only works inside useEffect callbacks", "correct": false, "selected": false },
+            { "id": "o2b2w3k6n9p1v4m7x5y2", "option": "a", "text": "React delays state updates until the browser idle callback runs", "correct": false, "selected": false },
+            { "id": "o2c3w3k6n9p1v4m7x5y3", "option": "b", "text": "setCount only works inside useEffect callbacks", "correct": false, "selected": false },
+            { "id": "o2a1w3k6n9p1v4m7x5y1", "option": "c", "text": "State updates are scheduled and applied on the next render, while the current render keeps its snapshot", "correct": true, "selected": false },
             { "id": "o2d4w3k6n9p1v4m7x5y4", "option": "d", "text": "console.log runs before JavaScript finishes parsing the component", "correct": false, "selected": false }
           ],
-          "correctAnswer": "a"
+          "correctAnswer": "c"
         },
         {
           "id": "q3c7v2m5p8k1n4w9x6ur",
@@ -106,7 +106,7 @@ export const seedData = {
           "options": [
             { "id": "o8a1m6p9k3v8n1x5w4o1", "option": "a", "text": "Prevents the effect from ever running", "correct": false, "selected": false },
             { "id": "o8b2m6p9k3v8n1x5w4o2", "option": "b", "text": "Runs the effect after every single render", "correct": false, "selected": false },
-            { "id": "o8c3m6p9k3v8n1x5w4o3", "option": "c", "text": "Runs the effect once after mount and its cleanup on unmount", "correct": true, "selected": false },
+            { "id": "o8c3m6p9k3v8n1x5w4o3", "option": "c", "text": "Runs the effect once after mount", "correct": true, "selected": false },
             { "id": "o8d4m6p9k3v8n1x5w4o4", "option": "d", "text": "Runs the effect only when props are undefined", "correct": false, "selected": false }
           ],
           "correctAnswer": "c"
@@ -292,7 +292,7 @@ export const seedData = {
       ]
     },
     {
-      "id": "522fefsf32rwwyst5v8cay",
+      "id": "522fefsf31321v8cay",
       "type": "title",
       "title": "Section 5: Routing",
       "videoID": "414234",
@@ -357,12 +357,12 @@ export const seedData = {
           "title": "Dependency on object.property",
           "question": "When does this effect run?\nconst [user, setUser] = useState({ name: 'Mia', theme: 'light' });\n\nuseEffect(() => {\n  console.log(user.theme);\n}, [user.theme]);",
           "options": [
-            { "id": "o5a4m9p6v1k7n3w2z5e1", "option": "a", "text": "On first render and whenever user.theme changes", "correct": true, "selected": false },
-            { "id": "o5b4m9p6v1k7n3w2z5e2", "option": "b", "text": "Whenever user.name changes, even if user.theme stays the same", "correct": false, "selected": false },
-            { "id": "o5c4m9p6v1k7n3w2z5e3", "option": "c", "text": "Only when user is set to null", "correct": false, "selected": false },
-            { "id": "o5d4m9p6v1k7n3w2z5e4", "option": "d", "text": "Before the component mounts", "correct": false, "selected": false }
+            { "id": "o5b4m9p6v1k7n3w2z5e2", "option": "a", "text": "Whenever user.name changes, even if user.theme stays the same", "correct": false, "selected": false },
+            { "id": "o5c4m9p6v1k7n3w2z5e3", "option": "b", "text": "Only when user is set to null", "correct": false, "selected": false },
+            { "id": "o5d4m9p6v1k7n3w2z5e4", "option": "c", "text": "Before the component mounts", "correct": false, "selected": false },
+            { "id": "o5a4m9p6v1k7n3w2z5e1", "option": "d", "text": "On first render and whenever user.theme changes", "correct": true, "selected": false }
           ],
-          "correctAnswer": "a"
+          "correctAnswer": "d"
         },
         {
           "id": "q6w3p8k5n2v9m1x7z4fg",
@@ -417,7 +417,7 @@ export const seedData = {
       ]
     },
     {
-      "id": "522fefsf32rwwyst5v8cay",
+      "id": "32442341231st5v8cay",
       "type": "title",
       "title": "Section 6: Global State and Routing",
       "videoID": "414234",
