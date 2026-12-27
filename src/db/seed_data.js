@@ -1,6 +1,6 @@
 export const seedData = {
   id: '144_TS',
-  version: '0.4',
+  version: '0.2',
   allExercises: [
     {
       "id": "fx8brk4iqkqx8hbp5l8b",
@@ -21,7 +21,7 @@ export const seedData = {
     },
     {
       "id": "r8k4m2p9x7v3n6q1w5tz",
-      "title": "React Hooks: useState, useRef & useEffect",
+      "title": "Questions and Tasks",
       "videoID": "24",
       "section": 4,
       "done": false,
@@ -173,7 +173,7 @@ export const seedData = {
     },
     {
       "id": "k9p4x7m2v8n1q6w3z5tr",
-      "title": "React Hooks Deep Dive: State Objects, Refs & Effect Dependencies",
+      "title": "Questions and Tasks",
       "videoID": "25",
       "section": 4,
       "done": false,
@@ -291,6 +291,225 @@ export const seedData = {
         }
       ]
     },
-   
+    {
+      "id": "522fefsf32rwwyst5v8cay",
+      "type": "title",
+      "title": "Section 5: Routing",
+      "videoID": "414234",
+      "questionsTotal": 0,
+      "tasksTotal": 0,
+      "totalCorrect": 0,
+      "totalFalse": 0,
+      "totalTasksDone": 0,
+      "section": 5,
+      "sectionExercisesIndex": "13-24",
+      "questions": [
+      ],
+      "tasks": [
+      ]
+    },
+    {
+      "id": "p5t2n9w6x3k8v1q7z4rm",
+      "title": "Questions and Tasks",
+      "videoID": "27",
+      "section": 4,
+      "done": false,
+      "inProgress": false,
+      "questions": [
+        {
+          "id": "q1m8x4p2v7k5n9w3z6ab",
+          "title": "Updating Object State Safely",
+          "question": "What happens when you update a user state object like this?\nconst [user, setUser] = useState({ name: 'Sam', age: 16 });\nconst handleUpdate = () => {\n  setUser({ ...user, age: 17 });\n};",
+          "options": [
+            { "id": "o1a8x4p2v7k5n9w3z6a1", "option": "a", "text": "name stays 'Sam' and age updates to 17 on the next render", "correct": true, "selected": false },
+            { "id": "o1b8x4p2v7k5n9w3z6a2", "option": "b", "text": "name is deleted and only age: 17 remains", "correct": false, "selected": false },
+            { "id": "o1c8x4p2v7k5n9w3z6a3", "option": "c", "text": "age updates immediately before the handler finishes", "correct": false, "selected": false },
+            { "id": "o1d8x4p2v7k5n9w3z6a4", "option": "d", "text": "React throws an error because objects cannot be spread in setState", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "a"
+        },
+        {
+          "id": "q2n7w3k6p1v5m9x4z8bc",
+          "title": "Mutating State vs New Object",
+          "question": "Why should you avoid doing this in React state?\nconst [items, setItems] = useState(['a', 'b']);\nconst addItem = () => {\n  items.push('c');\n  setItems(items);\n};",
+          "options": [
+            { "id": "o2b7w3k6p1v5m9x4z8b2", "option": "a", "text": ".push() does not exist on arrays in React", "correct": false, "selected": false },
+            { "id": "o2c7w3k6p1v5m9x4z8b3", "option": "b", "text": "setItems clears the array whenever .push() was called", "correct": false, "selected": false },
+            { "id": "o2a7w3k6p1v5m9x4z8b1", "option": "c", "text": "items keeps the same array reference, so React may not re-render", "correct": true, "selected": false },
+            { "id": "o2d7w3k6p1v5m9x4z8b4", "option": "d", "text": "It only works inside useEffect", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "c"
+        },
+        {
+          "id": "q4v5k1n7p4m2x9w6z8de",
+          "title": "Multiple Dependencies in useEffect",
+          "question": "When does this effect run?\nconst [search, setSearch] = useState('');\nconst [page, setPage] = useState(1);\n\nuseEffect(() => {\n  console.log(search, page);\n}, [search, page]);",
+          "options": [
+            { "id": "o4a5k1n7p4m2x9w6z8d1", "option": "a", "text": "On first render and whenever search OR page changes", "correct": true, "selected": false },
+            { "id": "o4b5k1n7p4m2x9w6z8d2", "option": "b", "text": "Only when both search and page change at the exact same time", "correct": false, "selected": false },
+            { "id": "o4c5k1n7p4m2x9w6z8d3", "option": "c", "text": "Only after page is greater than 1", "correct": false, "selected": false },
+            { "id": "o4d5k1n7p4m2x9w6z8d4", "option": "d", "text": "Never after the first render", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "a"
+        },
+        {
+          "id": "q5x4m9p6v1k7n3w2z5ef",
+          "title": "Dependency on object.property",
+          "question": "When does this effect run?\nconst [user, setUser] = useState({ name: 'Mia', theme: 'light' });\n\nuseEffect(() => {\n  console.log(user.theme);\n}, [user.theme]);",
+          "options": [
+            { "id": "o5a4m9p6v1k7n3w2z5e1", "option": "a", "text": "On first render and whenever user.theme changes", "correct": true, "selected": false },
+            { "id": "o5b4m9p6v1k7n3w2z5e2", "option": "b", "text": "Whenever user.name changes, even if user.theme stays the same", "correct": false, "selected": false },
+            { "id": "o5c4m9p6v1k7n3w2z5e3", "option": "c", "text": "Only when user is set to null", "correct": false, "selected": false },
+            { "id": "o5d4m9p6v1k7n3w2z5e4", "option": "d", "text": "Before the component mounts", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "a"
+        },
+        {
+          "id": "q6w3p8k5n2v9m1x7z4fg",
+          "title": "Simple Custom Hook",
+          "question": "What does this custom hook do?\nfunction useCounter(initial = 0) {\n  const [count, setCount] = useState(initial);\n  const inc = () => setCount((prev) => prev + 1);\n  return { count, inc };\n}",
+          "options": [
+            { "id": "o6b3p8k5n2v9m1x7z4f2", "option": "a", "text": "Shares one global count across all components", "correct": false, "selected": false },
+            { "id": "o6a3p8k5n2v9m1x7z4f1", "option": "b", "text": "Encapsulates counter state and an increment helper so components can reuse it", "correct": true, "selected": false },
+            { "id": "o6c3p8k5n2v9m1x7z4f3", "option": "c", "text": "Prevents components from re-rendering when inc is called", "correct": false, "selected": false },
+            { "id": "o6d3p8k5n2v9m1x7z4f4", "option": "d", "text": "Works without calling useState inside it", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "b"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t1m9v4x7k2p6n1w8z5pa",
+          "title": "Update One Property in State Object",
+          "description": "Create %settings% state with %{ dark: false, sound: true }% and write a function that toggles %dark% while keeping %sound%.",
+          "result": "",
+          "note": "implement in your editor / console",
+          "solution": "const [settings, setSettings] = useState({ dark: false, sound: true });\n\nconst toggleDark = () => {\n  setSettings((prev) => ({ ...prev, dark: !prev.dark }));\n};",
+          "done": false
+        },
+        {
+          "id": "t2x8k3p6v9n2m7w4z1qb",
+          "title": "Effect With Two Dependencies",
+          "description": "Given %a% and %b% state, write a %useEffect% that logs %a + b% whenever %a% or %b% changes.",
+          "result": "",
+          "note": "implement in your editor / console",
+          "solution": "useEffect(() => {\n  console.log(a + b);\n}, [a, b]);",
+          "done": false
+        },
+        {
+          "id": "t3p7n2w5k8v1x4m9z6rc",
+          "title": "Effect With object.property Dependency",
+          "description": "Given %player% state with %{ name: 'Leo', score: 0 }%, write a %useEffect% that logs %player.score% when %player.score% changes.",
+          "result": "",
+          "note": "implement in your editor / console",
+          "solution": "useEffect(() => {\n  console.log(player.score);\n}, [player.score]);",
+          "done": false
+        },
+        {
+          "id": "t4k6w2n9p3v7x1m5z8sd",
+          "title": "Write a Simple useFlag Custom Hook",
+          "description": "Write a custom hook %useFlag% that takes %start = false% and returns %[flag, flip]% using %useState%.",
+          "result": "",
+          "note": "implement in your editor / console",
+          "solution": "function useFlag(start = false) {\n  const [flag, setFlag] = useState(start);\n  const flip = () => setFlag((prev) => !prev);\n  return [flag, flip];\n}",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "522fefsf32rwwyst5v8cay",
+      "type": "title",
+      "title": "Section 6: Global State and Routing",
+      "videoID": "414234",
+      "questionsTotal": 0,
+      "tasksTotal": 0,
+      "totalCorrect": 0,
+      "totalFalse": 0,
+      "totalTasksDone": 0,
+      "section": 6,
+      "sectionExercisesIndex": "13-24",
+      "questions": [
+      ],
+      "tasks": [
+      ]
+    },
+    {
+      "id": "w7q3n8p4k1v6x9m2z5tl",
+      "title": "Questions and Tasks",
+      "videoID": "28",
+      "section": 4,
+      "done": false,
+      "inProgress": false,
+      "questions": [
+        {
+          "id": "q1n6w3k9p2v7x4m8z5aa",
+          "title": "What useCallback Returns",
+          "question": "What does useCallback(fn, deps) return in React?",
+          "options": [
+            { "id": "o1b6w3k9p2v7x4m8z5a2", "option": "a", "text": "The return value of calling fn immediately during render", "correct": false, "selected": false },
+            { "id": "o1a6w3k9p2v7x4m8z5a1", "option": "b", "text": "A memoized function that stays the same across renders until a dependency in deps changes", "correct": true, "selected": false },
+            { "id": "o1c6w3k9p2v7x4m8z5a3", "option": "c", "text": "A state setter function like useState", "correct": false, "selected": false },
+            { "id": "o1d6w3k9p2v7x4m8z5a4", "option": "d", "text": "A DOM element reference with a .current property", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "b"
+        },
+        {
+          "id": "q2p5v2m8x4k9n1w7z6bb",
+          "title": "useCallback With Empty Dependencies",
+          "question": "When does this callback get recreated?\nconst handleReset = useCallback(() => {\n  setCount(0);\n}, []);",
+          "options": [
+            { "id": "o2a5v2m8x4k9n1w7z6b1", "option": "a", "text": "It stays the same function reference across re-renders because [] has no dependencies", "correct": true, "selected": false },
+            { "id": "o2b5v2m8x4k9n1w7z6b2", "option": "b", "text": "It creates a brand-new function on every render", "correct": false, "selected": false },
+            { "id": "o2c5v2m8x4k9n1w7z6b3", "option": "c", "text": "It only runs once on mount and never resets count", "correct": false, "selected": false },
+            { "id": "o2d5v2m8x4k9n1w7z6b4", "option": "d", "text": "It throws a syntax error because [] is empty", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "a"
+        },
+        {
+          "id": "q3v4k1n7p5m2x9w6z8cc",
+          "title": "What useMemo Caches",
+          "question": "What does useMemo(() => expensiveCalc(num), [num]) cache between renders?",
+          "options": [
+            { "id": "o3a4k1n7p5m2x9w6z8c1", "option": "a", "text": "The cached result value of the calculation until num changes", "correct": true, "selected": false },
+            { "id": "o3b4k1n7p5m2x9w6z8c2", "option": "b", "text": "A copy of the component's DOM tree", "correct": false, "selected": false },
+            { "id": "o3c4k1n7p5m2x9w6z8c3", "option": "c", "text": "An event handler function reference", "correct": false, "selected": false },
+            { "id": "o3d4k1n7p5m2x9w6z8c4", "option": "d", "text": "Only boolean values", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "a"
+        },
+        {
+          "id": "q5w2p8k5n3v9m1x7z4ee",
+          "title": "Activity Component Purpose",
+          "question": "What is the main benefit of wrapping UI in <Activity mode={isOpen ? 'visible' : 'hidden'}> instead of unmounting it?",
+          "options": [
+            { "id": "o5b2p8k5n3v9m1x7z4e2", "option": "a", "text": "It automatically deletes all component state when hidden", "correct": false, "selected": false },
+            { "id": "o5c2p8k5n3v9m1x7z4e3", "option": "b", "text": "It replaces the need for useState in every child component", "correct": false, "selected": false },
+            { "id": "o5a2p8k5n3v9m1x7z4e1", "option": "c", "text": "It hides the UI while keeping its state preserved when shown again", "correct": true, "selected": false },
+            { "id": "o5d2p8k5n3v9m1x7z4e4", "option": "d", "text": "It only works with CSS animations", "correct": false, "selected": false }
+          ],
+          "correctAnswer": "c"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t1p8x4m2v6n9k3w7z5qa",
+          "title": "Memoize a Function With useCallback",
+          "description": "Use %useCallback% to memoize a %sayHi% function that logs %name% whenever %name% changes.",
+          "result": "",
+          "note": "implement in your editor / console",
+          "solution": "const sayHi = useCallback(() => {\n  console.log(name);\n}, [name]);",
+          "done": false
+        },
+        {
+          "id": "t2v7n3k9p1x5m8w4z6rb",
+          "title": "Memoize a Value With useMemo",
+          "description": "Use %useMemo% to compute %doubled% as %count * 2% whenever %count% changes.",
+          "result": "",
+          "note": "implement in your editor / console",
+          "solution": "const doubled = useMemo(() => count * 2, [count]);",
+          "done": false
+        }
+      ]
+    }
   ]
 }
