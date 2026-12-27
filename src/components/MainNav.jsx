@@ -9,7 +9,7 @@ const MainNav = ({displayExercise, data, resetSection}) => {
   return (
     <nav className="left-menu">
         <div className="menu-header">
-          <h2>📘 TypeScript Drills </h2>
+          <h2>📘 ReactJS Drills </h2>
         </div>
         <div className="course-link">
           <a href="https://edincausevic.github.io/course_promotions/" target="_blank" rel="noopener" style={{marginRight: '15px'}}>
@@ -41,7 +41,7 @@ const MainNav = ({displayExercise, data, resetSection}) => {
               return (
                 <div key={listItem.id} style={{marginBottom: '10px'}}>
                   <h2  style={{fontSize: '1.2rem', margin: '35px 0px 5px 10px'}}>{listItem.title}</h2>
-                  <div className="header-stats flex" style={{marginLeft: '10px'}}>
+                  {/* <div className="header-stats flex" style={{marginLeft: '10px'}}>
 
                     <div>
                       <svg 
@@ -132,7 +132,7 @@ const MainNav = ({displayExercise, data, resetSection}) => {
 >
   <span style={{ fontSize: "15px" }}>↻</span> Reset
 </button>
-                  </div>
+                  </div> */}
                 </div>
               )
             }
